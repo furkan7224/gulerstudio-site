@@ -245,13 +245,21 @@ function yonetimCsv(req, res, oyunFiltresi) {
 // Instagram gibi uygulamalar linkteki "#" işaretini "%23" olarak kodlayabiliyor
 // (gulerstudio.dev/%23gece-avcilari-beta). Ayrıca /buyuk-yemin, /gece-avcilari-beta
 // gibi kısa adresler de ilgili bölüme gitsin.
+// Bazı uygulamalar adresi birden fazla kez kodluyor (%2523 = "#"), o yüzden
+// çözülene kadar tekrar çözülür. Uzantısı olmayan (sayfa gibi görünen) bilinmeyen
+// adresler 404 yerine ana sayfaya gider; dosya adresleri (.js, .png...) 404 kalır.
 function kisaYolHedefi(yol) {
-  let cozulmus;
-  try { cozulmus = decodeURIComponent(yol); } catch { return ""; }
-  const parca = cozulmus.replace(/^\/+/, "").replace(/\/+$/, "").replace(/^#/, "").toLowerCase();
+  let cozulmus = yol;
+  for (let i = 0; i < 4; i++) {
+    let sonraki;
+    try { sonraki = decodeURIComponent(cozulmus); } catch { break; }
+    if (sonraki === cozulmus) break;
+    cozulmus = sonraki;
+  }
+  const parca = cozulmus.replace(/^[\/#\s]+/, "").replace(/[\/\s]+$/, "").toLowerCase();
   const m = /^([a-z0-9-]+?)(-beta)?$/.exec(parca);
   if (m && OYUNLAR.has(m[1])) return "/#" + parca;
-  if (cozulmus.startsWith("/#")) return "/";
+  if (!path.extname(cozulmus.split("#")[0])) return "/";
   return "";
 }
 
