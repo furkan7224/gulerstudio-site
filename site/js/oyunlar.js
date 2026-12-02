@@ -72,7 +72,7 @@ window.SITE = {
         { src: "img/gece-avcilari-3.webp", alt: "Bir vampirle taktik av sahnesi" }
       ],
       linkler: {
-        appStore: "",
+        appStore: "https://apps.apple.com/tr/app/id6838212073",
         googlePlay: "",
         testflight: ""
       },
