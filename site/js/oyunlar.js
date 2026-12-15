@@ -39,12 +39,12 @@ window.SITE = {
       ],
       ikon: "img/buyuk-yemin-ikon.webp",
       ekranlar: [
-        { src: "img/buyuk-yemin-1.webp", alt: "Elle oynanan 3D savaş" },
-        { src: "img/buyuk-yemin-2.webp", alt: "Gerçekçi portrelerle kimlik oluşturma" },
-        { src: "img/buyuk-yemin-3.webp", alt: "Mareşal terfi töreni" },
-        { src: "img/buyuk-yemin-4.webp", alt: "Gerçek bayraklı strateji haritası" },
-        { src: "img/buyuk-yemin-5.webp", alt: "Sinematik hikâye modu" },
-        { src: "img/buyuk-yemin-6.webp", alt: "Özel Harekât görevleri" }
+        { src: "img/by-2612-1.webp", alt: "Elle oynanan 3D savaş" },
+        { src: "img/by-2612-2.webp", alt: "Gerçekçi portrelerle kimlik oluşturma" },
+        { src: "img/by-2612-3.webp", alt: "Mareşal terfi töreni" },
+        { src: "img/by-2612-4.webp", alt: "Gerçek bayraklı strateji haritası" },
+        { src: "img/by-2612-5.webp", alt: "Sinematik hikâye modu" },
+        { src: "img/by-2612-6.webp", alt: "Özel Harekât görevleri" }
       ],
       linkler: {
         appStore: "https://apps.apple.com/tr/app/id6830630846",
