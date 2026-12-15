@@ -28,19 +28,23 @@ window.SITE = {
       altBaslik: "Senin Hikâyen",
       etiket: "Askerî kariyer ve strateji",
       tema: "yemin",
-      ozet: "Er olarak başla, harekâtları yönet, rütbe rütbe yüksel ve bir gün bütün bir ülkeyi yönet.",
+      ozet: "Er olarak başla, 3D çatışmalarda timinle savaş, rütbe rütbe yüksel ve bir gün gerçek dünyada bütün bir ülkeyi yönet.",
       ozellikler: [
-        ["⏱️", "Gerçek zamanlı harekâtlar: saniyeler içinde emir ver, timinin kaderini belirle"],
+        ["🎯", "Elle oynanan 3D savaş: timinle omuz omuza çatışmaya gir"],
+        ["🌍", "Gerçek dünya: gerçek ülkeler, bayraklar ve şehirler"],
+        ["🪖", "Kendi askerini yarat: gerçekçi portrelerle yüzün, saçın, sakalın"],
         ["🎖️", "Er'den Mareşal'e 19 rütbe ve gerçek terfi törenleri"],
-        ["🗺️", "Strateji ve diplomasi: cepheyi çiz, ittifak kur"],
-        ["🏛️", "Devlet yönetimi: seçime gir, münazarayı kazan, ülkeni yönet"],
-        ["📖", "Hikâye modu: kararlarınla sonu değişen 4 özgün hikâye"]
+        ["🏛️", "Devlet yönetimi: krizleri çöz, savaş ilan et, ülkeni yönet"],
+        ["📖", "4 sinematik hikâye ve 10 Özel Harekât görevi"]
       ],
       ikon: "img/buyuk-yemin-ikon.webp",
       ekranlar: [
-        { src: "img/buyuk-yemin-1.webp", alt: "Terfi töreni: Teğmen rütbesi" },
-        { src: "img/buyuk-yemin-2.webp", alt: "Gerçek zamanlı harekâtta emir seçimi" },
-        { src: "img/buyuk-yemin-3.webp", alt: "Hikâye modu: Efsane Birlik" }
+        { src: "img/buyuk-yemin-1.webp", alt: "Elle oynanan 3D savaş" },
+        { src: "img/buyuk-yemin-2.webp", alt: "Gerçekçi portrelerle kimlik oluşturma" },
+        { src: "img/buyuk-yemin-3.webp", alt: "Mareşal terfi töreni" },
+        { src: "img/buyuk-yemin-4.webp", alt: "Gerçek bayraklı strateji haritası" },
+        { src: "img/buyuk-yemin-5.webp", alt: "Sinematik hikâye modu" },
+        { src: "img/buyuk-yemin-6.webp", alt: "Özel Harekât görevleri" }
       ],
       linkler: {
         appStore: "https://apps.apple.com/tr/app/id6830630846",
