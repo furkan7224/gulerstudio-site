@@ -1,6 +1,6 @@
 # gulerstudio.dev
 
-Güler Studio'nun oyun sitesi: Büyük Yemin ve Gece Avcıları için mağaza linkleri, Android kapalı beta kayıt formları, gizlilik ve destek sayfaları.
+Güler Studio'nun oyun sitesi: Estetik Cerrah Simülatörü, Büyük Yemin ve Gece Avcıları için mağaza linkleri, Android kapalı beta kayıt formları, gizlilik ve destek sayfaları.
 
 Derleme adımı yok. Bağımlılığı olmayan küçük bir Node.js sunucusu (`server.js`) hem sayfaları sunar hem beta kayıtlarını alır.
 

@@ -9,6 +9,10 @@
 @font-face{font-family:"Saira Stencil One";font-weight:400;font-display:swap;src:url(../fonts/saira-stencil-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD}
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+@font-face{font-family:"DM Serif Display";font-weight:400;font-display:swap;src:url(../fonts/dm-serif-display-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Serif Display";font-weight:400;font-display:swap;src:url(../fonts/dm-serif-display-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
+@font-face{font-family:"DM Serif Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/dm-serif-display-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Serif Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/dm-serif-display-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
 
 :root{
   --zemin:#0d0d0f;
@@ -150,6 +154,9 @@ a{color:inherit}
 .oyun[data-tema="yemin"] .oyun-ad{font-family:"Saira Stencil One",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
 .oyun[data-tema="gece"]{--o-vurgu:#e0555f;--o-baslik:#f3dca4;--o-isik:#3c102055}
 .oyun[data-tema="gece"] .oyun-ad{font-family:"Cinzel",Georgia,serif;font-weight:600;letter-spacing:.02em}
+
+.oyun[data-tema="estetik"]{--o-vurgu:#8fdcc4;--o-baslik:#ecd9a6;--o-isik:#0f4a4255}
+.oyun[data-tema="estetik"] .oyun-ad{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:0}
 
 /* ── Alt bilgi */
 .alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding-block:40px 48px;border-top:1px solid var(--cizgi);color:var(--soluk);font-size:.95rem}

@@ -23,6 +23,39 @@ window.SITE = {
 
   oyunlar: [
     {
+      id: "estetik-cerrah",
+      ad: "Estetik Cerrah",
+      altBaslik: "Simülatörü",
+      etiket: "Yeni · Cerrahi kariyer",
+      tema: "estetik",
+      ozet: "Şehrin en kötü hastanesinde asistan olarak başla, ameliyatları kendi ellerinle yap ve dünyanın en iyi estetik cerrahı ol.",
+      ozellikler: [
+        ["👩‍⚕️", "Kadın ya da erkek: kendi doktorunu tasarla, tipini ve tarzını seç"],
+        ["🩺", "Ameliyatı kendin yap: anestezi, şekillendirme ve dikiş"],
+        ["✨", "Gerçekçi önce / sonra sonuçları"],
+        ["📸", "Sonuçlarını sosyal medyada paylaş, takipçilerin artsın"],
+        ["🏡", "Ev, araba, aktiviteler ve aşk: hayatını kur"],
+        ["🏥", "Kendi kliniğini aç, dünyanın en iyi hastanesine yüksel"]
+      ],
+      ikon: "img/estetik-cerrah-ikon.webp",
+      ekranlar: [
+        { src: "img/ec-2612-1.webp", alt: "Estetik cerrah ol, dünyanın zirvesine tırman" },
+        { src: "img/ec-2612-2.webp", alt: "Ameliyatı kendi ellerinle yap" },
+        { src: "img/ec-2612-3.webp", alt: "Gerçekçi önce ve sonra sonuçları" },
+        { src: "img/ec-2612-4.webp", alt: "Aşk, ev, araba: lüks bir hayat" },
+        { src: "img/ec-2612-5.webp", alt: "Anılarını sosyal medyada paylaş" },
+        { src: "img/ec-2612-6.webp", alt: "Kendi kliniğini kur ve yönet" }
+      ],
+      linkler: {
+        appStore: "https://apps.apple.com/tr/app/id6845079567",
+        googlePlay: "",
+        testflight: ""
+      },
+      androidBeta: false,
+      gizlilik: "https://claude.ai/artifact/77waLWQx9ske4yFPcWSATm",
+      destek: ""
+    },
+    {
       id: "buyuk-yemin",
       ad: "Büyük Yemin",
       altBaslik: "Senin Hikâyen",
