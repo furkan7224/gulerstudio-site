@@ -317,6 +317,16 @@ const sunucu = http.createServer(async (req, res) => {
       return yonetimCsv(req, res, oyun && OYUNLAR.has(oyun) ? oyun : "");
     }
     if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405); return res.end(); }
+    if (yol === "/indir" || yol === "/indir/" || yol === "/buyuk-yemin") {
+      // Reklam linki: telefon türüne göre doğrudan mağazaya gönderir
+      const ua = req.headers["user-agent"] || "";
+      const kaynak = (url.searchParams.get("k") || "instagram").replace(/[^a-z0-9_-]/gi, "").slice(0, 30) || "instagram";
+      let hedef = "/#buyuk-yemin";
+      if (/iPhone|iPad|iPod/i.test(ua)) hedef = "https://apps.apple.com/tr/app/id6830630846";
+      else if (/Android/i.test(ua)) hedef = "https://play.google.com/store/apps/details?id=com.gulergamestudios.buyukyemin&referrer=" + encodeURIComponent("utm_source=" + kaynak + "&utm_medium=reklam");
+      res.writeHead(302, { Location: hedef, "Cache-Control": "no-store" });
+      return res.end();
+    }
     return await statik(req, res, yol);
   } catch (e) {
     console.error(e);
