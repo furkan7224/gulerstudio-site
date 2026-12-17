@@ -51,7 +51,7 @@ window.SITE = {
         googlePlay: "",
         testflight: ""
       },
-      androidBeta: false,
+      androidBeta: true,
       gizlilik: "https://claude.ai/artifact/77waLWQx9ske4yFPcWSATm",
       destek: ""
     },
