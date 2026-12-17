@@ -52,7 +52,7 @@ window.SITE = {
         testflight: ""
       },
       androidBeta: true,
-      gizlilik: "https://claude.ai/artifact/77waLWQx9ske4yFPcWSATm",
+      gizlilik: "/estetik-cerrah/gizlilik.html",
       destek: ""
     },
     {
