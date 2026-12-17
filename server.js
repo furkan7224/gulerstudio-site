@@ -298,6 +298,31 @@ async function statik(req, res, yol) {
   }
 }
 
+
+// ── Tıklama sayacı (sadece sayılar; kişisel bilgi tutulmaz)
+const SAYAC_DOSYASI = path.join(VERI_DIZINI, "sayac.json");
+const SAYAC_YOLU = "/sayac-f6f74221003a";
+let sayac = {};
+let sayacKirli = false;
+async function sayacYukle() { try { sayac = JSON.parse(await fsp.readFile(SAYAC_DOSYASI, "utf8")) || {}; } catch { sayac = {}; } }
+function bugunTR() { return new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); }
+function say(anahtar) {
+  const g = bugunTR(); const gun = (sayac[g] = sayac[g] || {});
+  gun[anahtar] = (gun[anahtar] || 0) + 1; sayacKirli = true;
+}
+setInterval(async () => {
+  if (!sayacKirli) return; sayacKirli = false;
+  try { await fsp.mkdir(VERI_DIZINI, { recursive: true }); const g = SAYAC_DOSYASI + ".tmp"; await fsp.writeFile(g, JSON.stringify(sayac)); await fsp.rename(g, SAYAC_DOSYASI); } catch (e) { console.error("sayaç yazılamadı:", e.message); }
+}, 15000).unref();
+function cihaz(ua) { return /iPhone|iPad|iPod/i.test(ua) ? "ios" : /Android/i.test(ua) ? "android" : "diger"; }
+function sayacSayfasi(res) {
+  const gunler = Object.keys(sayac).sort().reverse().slice(0, 60);
+  const kolonlar = ["indir_ios", "indir_android", "indir_diger", "site_ios", "site_android", "site_diger"];
+  const satir = gunler.map(g => "<tr><td>" + g + "</td>" + kolonlar.map(k => "<td>" + ((sayac[g] || {})[k] || 0) + "</td>").join("") + "</tr>").join("");
+  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
+  res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sayaç</title><style>body{font:14px system-ui;margin:16px;background:#111;color:#eee}table{border-collapse:collapse}td,th{border:1px solid #444;padding:6px 8px;text-align:right}th{background:#222}</style><h3>Mağazaya giden tıklamalar (Büyük Yemin)</h3><p>indir_* = reklamdaki gulerstudio.dev/indir linki · site_* = sitedeki App Store / Google Play butonları</p><table><tr><th>Gün</th>' + kolonlar.map(k => "<th>" + k + "</th>").join("") + "</tr>" + satir + "</table>");
+}
+
 const sunucu = http.createServer(async (req, res) => {
   let url;
   try { url = new URL(req.url, "http://yerel"); } catch { res.writeHead(400); return res.end(); }
@@ -316,13 +341,20 @@ const sunucu = http.createServer(async (req, res) => {
       const oyun = url.searchParams.get("oyun");
       return yonetimCsv(req, res, oyun && OYUNLAR.has(oyun) ? oyun : "");
     }
+    if (yol === "/api/tik" && req.method === "POST") {
+      const o = (url.searchParams.get("o") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 30);
+      if (o === "buyuk-yemin") say("site_" + cihaz(req.headers["user-agent"] || ""));
+      req.resume(); res.writeHead(204, { "Cache-Control": "no-store" }); return res.end();
+    }
+    if (yol === SAYAC_YOLU && req.method === "GET") return sayacSayfasi(res);
     if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405); return res.end(); }
     if (yol === "/indir" || yol === "/indir/" || yol === "/buyuk-yemin") {
       // Reklam linki: telefon türüne göre doğrudan mağazaya gönderir
       const ua = req.headers["user-agent"] || "";
       const kaynak = (url.searchParams.get("k") || "instagram").replace(/[^a-z0-9_-]/gi, "").slice(0, 30) || "instagram";
       let hedef = "/#buyuk-yemin";
-      if (/iPhone|iPad|iPod/i.test(ua)) hedef = "https://apps.apple.com/tr/app/id6830630846";
+      say("indir_" + cihaz(ua));
+      if (/iPhone|iPad|iPod/i.test(ua)) hedef = "https://apps.apple.com/tr/app/id6830630846?pt=129739411&ct=" + encodeURIComponent(kaynak) + "&mt=8";
       else if (/Android/i.test(ua)) hedef = "https://play.google.com/store/apps/details?id=com.gulergamestudios.buyukyemin&referrer=" + encodeURIComponent("utm_source=" + kaynak + "&utm_medium=reklam");
       res.writeHead(302, { Location: hedef, "Cache-Control": "no-store" });
       return res.end();
@@ -335,7 +367,7 @@ const sunucu = http.createServer(async (req, res) => {
   }
 });
 
-kayitlariYukle().then(() => {
+Promise.all([kayitlariYukle(), sayacYukle()]).then(() => {
   sunucu.listen(PORT, () => console.log(`Güler Studio sitesi ${PORT} portunda çalışıyor (Google Sheets: ${SHEETS_ACIK ? "açık" : "kapalı"})`));
   sheeteGonder(kayitlar);
 });

@@ -80,8 +80,8 @@ window.SITE = {
         { src: "img/by-2612-6.webp", alt: "Özel Harekât görevleri" }
       ],
       linkler: {
-        appStore: "https://apps.apple.com/tr/app/id6830630846",
-        googlePlay: "https://play.google.com/store/apps/details?id=com.gulergamestudios.buyukyemin",
+        appStore: "https://apps.apple.com/tr/app/id6830630846?pt=129739411&ct=site&mt=8",
+        googlePlay: "https://play.google.com/store/apps/details?id=com.gulergamestudios.buyukyemin&referrer=utm_source%3Dsite%26utm_medium%3Dsite",
         testflight: ""
       },
       androidBeta: false,

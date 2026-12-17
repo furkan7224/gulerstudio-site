@@ -36,8 +36,9 @@
     beta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6.2L4.8 18.4A1.7 1.7 0 0 0 6.3 21h11.4a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3M7.5 15h9"/></svg>'
   };
 
-  function magazaDugmesi(url, ikon, ust, alt) {
+  function magazaDugmesi(url, ikon, ust, alt, oyunId) {
     var a = el("a", { class: "magaza-dugme", href: url, target: "_blank", rel: "noopener" });
+    if (oyunId) a.addEventListener("click", function () { try { navigator.sendBeacon("/api/tik?o=" + encodeURIComponent(oyunId)); } catch (e) {} });
     a.innerHTML = IKON[ikon];
     a.appendChild(el("span", null, [el("small", { text: ust }), el("strong", { text: alt })]));
     return a;
@@ -72,8 +73,8 @@
     var hId = o.id + "-baslik";
 
     var magaza = el("div", { class: "magaza" });
-    if (link(L.appStore)) magaza.appendChild(magazaDugmesi(link(L.appStore), "apple", "App Store'dan", "İndir"));
-    if (link(L.googlePlay)) magaza.appendChild(magazaDugmesi(link(L.googlePlay), "play", "Google Play'den", "İndir"));
+    if (link(L.appStore)) magaza.appendChild(magazaDugmesi(link(L.appStore), "apple", "App Store'dan", "İndir", o.id));
+    if (link(L.googlePlay)) magaza.appendChild(magazaDugmesi(link(L.googlePlay), "play", "Google Play'den", "İndir", o.id));
     if (link(L.testflight)) magaza.appendChild(magazaDugmesi(link(L.testflight), "apple", "iPhone betası", "TestFlight"));
     if (o.androidBeta) {
       var b = el("a", { class: "magaza-dugme magaza-dugme--beta", href: "#" + o.id + "-beta" });
