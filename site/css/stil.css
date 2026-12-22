@@ -157,6 +157,8 @@ a{color:inherit}
 
 .oyun[data-tema="estetik"]{--o-vurgu:#8fdcc4;--o-baslik:#ecd9a6;--o-isik:#0f4a4255}
 .oyun[data-tema="estetik"] .oyun-ad{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:0}
+.oyun[data-tema="gladius"]{--o-vurgu:#e0b45a;--o-baslik:#f2dca0;--o-isik:#4a0f1c55}
+.oyun[data-tema="gladius"] .oyun-ad{font-family:"Cinzel",Georgia,serif;font-weight:600;letter-spacing:.04em}
 
 /* ── Alt bilgi */
 .alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding-block:40px 48px;border-top:1px solid var(--cizgi);color:var(--soluk);font-size:.95rem}

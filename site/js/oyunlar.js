@@ -23,6 +23,39 @@ window.SITE = {
 
   oyunlar: [
     {
+      id: "gladius",
+      ad: "GLADIUS",
+      altBaslik: "Gladyatör Arena Ligi",
+      etiket: "Yeni · Roma arenası",
+      tema: "gladius",
+      ozet: "Bir gladyatör seç, ona adını ver; her gün besle, eğit, kuşan ve Kolezyum’daki 20 gladyatörlük ligin şampiyonu yap.",
+      ozellikler: [
+        ["⚔️", "20 efsane gladyatör: Murmillo, Thraex, Retiarius, Secutor ve daha fazlası"],
+        ["✍️", "Gladyatörüne kendi adını ver"],
+        ["🍖", "Gününü yönet: ne yiyeceğine, nasıl dinleneceğine sen karar ver"],
+        ["🏋️", "Elle oynanan antrenmanlar: kılıç talimi, güreş, boks, taş kaldırma"],
+        ["🏟️", "Arenada yüz yüze gel, kalabalığı kışkırt, canlı animasyonlarla dövüş"],
+        ["🏆", "Puan tablosu, podyum ve fikstürle 19 günlük lig sezonu"]
+      ],
+      ikon: "img/gladius-ikon.webp",
+      ekranlar: [
+        { src: "img/gl-2612-1.webp", alt: "Kolezyum önünde miğferli gladyatör: GLADIUS giriş ekranı" },
+        { src: "img/gl-2612-2.webp", alt: "Gladyatörünü seç" },
+        { src: "img/gl-2612-3.webp", alt: "Gününü yönet: ludus ve günlük plan" },
+        { src: "img/gl-2612-4.webp", alt: "Gladyatör Ligi puan tablosu ve podyum" },
+        { src: "img/gl-2612-5.webp", alt: "Arena girişinde rakiple yüz yüze" },
+        { src: "img/gl-2612-6.webp", alt: "Arenada dövüş" }
+      ],
+      linkler: {
+        appStore: "",
+        googlePlay: "",
+        testflight: ""
+      },
+      androidBeta: true,
+      gizlilik: "/gladius/gizlilik.html",
+      destek: ""
+    },
+    {
       id: "estetik-cerrah",
       ad: "Estetik Cerrah",
       altBaslik: "Simülatörü",
