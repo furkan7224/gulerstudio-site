@@ -167,3 +167,4 @@ zmaticoo.com, 5135195, RESELLER
 
 # Liftoff Monetize
 vungle.com, 6b0412d54d820eb1e341f068, DIRECT, c107d686becd2d77
+liftoff.ai, 6b0412d54d820eb1e341f068, DIRECT, c107d686becd2d77
