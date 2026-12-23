@@ -12,7 +12,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--koyu);color:var(--metin);font:500 18px/1.45 "Alegreya Sans",system-ui,sans-serif}
 a{color:var(--altin2)}
 .kahraman{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 28px);overflow:hidden;isolation:isolate}
-.kahraman::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/gl-hero.webp) center 22%/cover no-repeat;animation:yakin 18s ease-out both}
+.kahraman::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/gl-hero-genis.webp) 18% center/cover no-repeat;animation:yakin 18s ease-out both}
 .kahraman::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,7,5,.55) 0%,rgba(12,7,5,.05) 26%,rgba(12,7,5,.15) 45%,rgba(12,7,5,.88) 66%,var(--koyu) 100%)}
 @keyframes yakin{from{transform:scale(1.12)}to{transform:scale(1)}}
 .ust{position:absolute;top:calc(env(safe-area-inset-top) + 18px);left:0;right:0;text-align:center}
@@ -23,7 +23,7 @@ a{color:var(--altin2)}
 .spqr{font:600 13px Cinzel,serif;letter-spacing:.5em;color:var(--altin);text-shadow:0 2px 8px #000}
 h1{margin:4px 0 0;font:900 clamp(54px,16vw,96px)/.95 Cinzel,serif;letter-spacing:0;white-space:nowrap;padding:0 .04em;background:linear-gradient(180deg,#fff6d6 0%,#f2d27e 42%,#b97f2c 72%,#f0cf80 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 12px rgba(0,0,0,.9))}
 .alt{font:600 clamp(15px,4.4vw,20px) Cinzel,serif;letter-spacing:.14em;color:#f1dca4;text-shadow:0 2px 10px #000}
-.slogan{margin:22px auto 6px;font:900 clamp(23px,6.6vw,32px)/1.12 Cinzel,serif;color:#fff;text-shadow:0 3px 14px #000}
+.slogan{position:relative;margin:22px auto 6px;font:900 clamp(23px,6.6vw,32px)/1.12 Cinzel,serif;color:#fff;text-shadow:0 3px 14px #000}
 .slogan span{color:var(--altin2)}
 .aciklama{margin:0 auto 18px;max-width:30em;color:var(--soluk);font-size:17px}
 form{margin:0 auto;max-width:460px}
@@ -64,4 +64,7 @@ footer{padding:26px 22px calc(env(safe-area-inset-bottom) + 30px);text-align:cen
 footer a{color:#b9a47c}
 .tuzak{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.kahraman::before{animation:none}.rozet i{animation:none}}
-@media (min-aspect-ratio:1/1) and (min-width:820px){.kahraman::before{background-image:url(/img/gl-hero-genis.webp);background-position:center 30%}.kahraman::after{background:linear-gradient(180deg,rgba(12,7,5,.5) 0%,rgba(12,7,5,.05) 22%,rgba(12,7,5,.2) 45%,rgba(12,7,5,.9) 72%,var(--koyu) 100%)}}
+@media (min-aspect-ratio:1/1) and (min-width:820px){.kahraman::before{background-position:center 30%}.logo-kap::before{width:440px;transform:translate(-50%,-22%)}.kahraman::after{background:linear-gradient(180deg,rgba(12,7,5,.5) 0%,rgba(12,7,5,.05) 22%,rgba(12,7,5,.2) 45%,rgba(12,7,5,.9) 72%,var(--koyu) 100%)}}
+.logo-kap{position:relative;isolation:isolate;padding:clamp(120px,40vw,190px) 0 clamp(18px,5vw,30px)}
+.logo-kap::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:clamp(300px,92vw,560px);aspect-ratio:1;transform:translate(-50%,-14%);background:url(/img/gl-profil.webp) center/cover no-repeat;opacity:.92;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 46%,rgba(0,0,0,.5) 60%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 46%,rgba(0,0,0,.5) 60%,transparent 71%)}
+.logo-kap::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:62%;background:radial-gradient(ellipse 60% 55% at 50% 60%,rgba(12,7,5,.72),transparent 75%);pointer-events:none}
