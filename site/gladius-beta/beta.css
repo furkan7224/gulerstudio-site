@@ -64,3 +64,4 @@ footer{padding:26px 22px calc(env(safe-area-inset-bottom) + 30px);text-align:cen
 footer a{color:#b9a47c}
 .tuzak{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.kahraman::before{animation:none}.rozet i{animation:none}}
+@media (min-aspect-ratio:1/1) and (min-width:820px){.kahraman::before{background-image:url(/img/gl-hero-genis.webp);background-position:center 30%}.kahraman::after{background:linear-gradient(180deg,rgba(12,7,5,.5) 0%,rgba(12,7,5,.05) 22%,rgba(12,7,5,.2) 45%,rgba(12,7,5,.9) 72%,var(--koyu) 100%)}}
