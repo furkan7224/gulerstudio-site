@@ -32,6 +32,7 @@ const TURLER = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
+  ".mp4": "video/mp4",
   ".json": "application/json; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".svg": "image/svg+xml",
@@ -280,12 +281,22 @@ async function statik(req, res, yol) {
       st = await fsp.stat(dosya);
     }
     const uzanti = path.extname(dosya).toLowerCase();
-    const uzunOnbellek = [".woff2", ".webp", ".png", ".jpg", ".svg", ".ico"].includes(uzanti);
+    const uzunOnbellek = [".woff2", ".webp", ".png", ".jpg", ".svg", ".ico", ".mp4"].includes(uzanti);
     const etag = `W/"${st.size.toString(16)}-${st.mtimeMs.toString(16)}"`;
     ortakBasliklar(res, yol);
     res.setHeader("Cache-Control", uzunOnbellek ? "public, max-age=2592000" : "no-cache");
     res.setHeader("ETag", etag);
     if (req.headers["if-none-match"] === etag) { res.writeHead(304); return res.end(); }
+    const aralik = uzanti === ".mp4" && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    if (aralik && (aralik[1] || aralik[2])) {
+      let bas = aralik[1] ? +aralik[1] : Math.max(0, st.size - +aralik[2]);
+      let son = aralik[1] && aralik[2] ? Math.min(+aralik[2], st.size - 1) : st.size - 1;
+      if (bas > son || bas >= st.size) { res.writeHead(416, { "Content-Range": `bytes */${st.size}` }); return res.end(); }
+      res.writeHead(206, { "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Content-Range": `bytes ${bas}-${son}/${st.size}`, "Content-Length": son - bas + 1 });
+      if (req.method === "HEAD") return res.end();
+      return fs.createReadStream(dosya, { start: bas, end: son }).pipe(res);
+    }
+    if (uzanti === ".mp4") res.setHeader("Accept-Ranges", "bytes");
     res.writeHead(200, { "Content-Type": TURLER[uzanti] || "application/octet-stream", "Content-Length": st.size });
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(dosya).pipe(res);
