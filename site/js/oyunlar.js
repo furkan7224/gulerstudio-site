@@ -28,6 +28,7 @@ window.SITE = {
       altBaslik: "Gladyatör Arena Ligi",
       etiket: "Yeni · Roma arenası",
       tema: "gladius",
+      betaSayfa: "/gladius-beta/",
       ozet: "Bir gladyatör seç, ona adını ver; her gün besle, eğit, kuşan ve Kolezyum’daki 20 gladyatörlük ligin şampiyonu yap.",
       ozellikler: [
         ["⚔️", "20 efsane gladyatör: Murmillo, Thraex, Retiarius, Secutor ve daha fazlası"],

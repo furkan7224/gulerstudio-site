@@ -2,6 +2,11 @@
   "use strict";
 
   var S = window.SITE || { oyunlar: [] };
+  // ayrı beta sayfası olan oyunların eski #oyun-beta bağlantıları yeni sayfaya gider
+  for (var i = 0; i < S.oyunlar.length; i++) {
+    var oy = S.oyunlar[i];
+    if (oy.betaSayfa && location.hash === "#" + oy.id + "-beta") { location.replace(oy.betaSayfa); return; }
+  }
 
   function el(tag, attrs, children) {
     var n = document.createElement(tag);
@@ -77,7 +82,7 @@
     if (link(L.googlePlay)) magaza.appendChild(magazaDugmesi(link(L.googlePlay), "play", "Google Play'den", "İndir", o.id));
     if (link(L.testflight)) magaza.appendChild(magazaDugmesi(link(L.testflight), "apple", "iPhone betası", "TestFlight"));
     if (o.androidBeta) {
-      var b = el("a", { class: "magaza-dugme magaza-dugme--beta", href: "#" + o.id + "-beta" });
+      var b = el("a", { class: "magaza-dugme magaza-dugme--beta", href: o.betaSayfa || ("#" + o.id + "-beta") });
       b.innerHTML = IKON.beta;
       b.appendChild(el("span", null, [el("small", { text: "Android" }), el("strong", { text: "Betaya katıl" })]));
       magaza.appendChild(b);
@@ -115,7 +120,7 @@
           ]),
           ekranlar
         ]),
-        o.androidBeta ? betaBlok(o) : null
+        o.androidBeta && !o.betaSayfa ? betaBlok(o) : null
       ])
     ]);
     ana.appendChild(bolum);
