@@ -143,10 +143,10 @@ window.SITE = {
       ],
       linkler: {
         appStore: "https://apps.apple.com/tr/app/id6838212073",
-        googlePlay: "",
+        googlePlay: "https://play.google.com/store/apps/details?id=com.gulergamestudios.geceavcilari&referrer=utm_source%3Dsite%26utm_medium%3Dsite",
         testflight: ""
       },
-      androidBeta: true,
+      androidBeta: false,
       gizlilik: "/gece-avcilari/gizlilik.html",
       destek: "/gece-avcilari/"
     }
