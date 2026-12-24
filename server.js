@@ -1,4 +1,4 @@
-// Güler Studio sitesi: statik dosyalar + beta kayıt formu.
+// Güler Studio sitesi: statik dosyalar + beta kayıt formu + Büyük Yemin sıralaması (sira.js).
 // Bağımlılık yok, sadece Node.js (>=18).
 //
 // Ortam değişkenleri:
@@ -334,6 +334,9 @@ function sayacSayfasi(res) {
   res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sayaç</title><style>body{font:14px system-ui;margin:16px;background:#111;color:#eee}table{border-collapse:collapse}td,th{border:1px solid #444;padding:6px 8px;text-align:right}th{background:#222}</style><h3>Mağazaya giden tıklamalar (Büyük Yemin)</h3><p>indir_* = Büyük Yemin reklam linki (gulerstudio.dev/indir) · site_* = sitedeki App Store / Google Play butonları · estetik_* = Estetik Cerrah reklam linki (gulerstudio.dev/estetik)</p><table><tr><th>Gün</th>' + kolonlar.map(k => "<th>" + k + "</th>").join("") + "</tr>" + satir + "</table>");
 }
 
+// Büyük Yemin çevrimiçi sıralama
+const SIRA = require("./sira").kurSira({ VERI_DIZINI, json, govdeOku, istemciIp, sifreDogru });
+
 // Akıllı mağaza linkleri (Instagram bio vb.): telefon türüne göre doğru mağazaya yönlendirir
 const BY = { ios: "6830630846", play: "com.gulergamestudios.buyukyemin", site: "/#buyuk-yemin", sayac: "indir" };
 const EC = { ios: "6845079567", play: "", site: "/#estetik-cerrah", sayac: "estetik" };
@@ -356,6 +359,7 @@ const sunucu = http.createServer(async (req, res) => {
       res.writeHead(200, { "Content-Type": "text/plain", "Cache-Control": "no-store" });
       return res.end(`ok\nsheets: ${SHEETS_ACIK ? "acik" : SHEETS_WEBHOOK ? "adres-gecersiz" : "kapali"}\n`);
     }
+    if (await SIRA.yonlendir(req, res, url)) return;
     if (yol === "/api/beta") {
       if (req.method !== "POST") { res.writeHead(405, { Allow: "POST" }); return res.end(); }
       return await betaKaydi(req, res);
@@ -393,11 +397,11 @@ const sunucu = http.createServer(async (req, res) => {
   }
 });
 
-Promise.all([kayitlariYukle(), sayacYukle()]).then(() => {
+Promise.all([kayitlariYukle(), sayacYukle(), SIRA.yukle()]).then(() => {
   sunucu.listen(PORT, () => console.log(`Güler Studio sitesi ${PORT} portunda çalışıyor (Google Sheets: ${SHEETS_ACIK ? "açık" : "kapalı"})`));
   sheeteGonder(kayitlar);
 });
 
 for (const s of ["SIGTERM", "SIGINT"]) {
-  process.on(s, () => { sunucu.close(() => yazmaZinciri.finally(() => process.exit(0))); setTimeout(() => process.exit(0), 5000).unref(); });
+  process.on(s, () => { sunucu.close(() => Promise.all([yazmaZinciri, SIRA.yaz()]).finally(() => process.exit(0))); setTimeout(() => process.exit(0), 5000).unref(); });
 }

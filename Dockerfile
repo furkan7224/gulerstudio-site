@@ -6,7 +6,7 @@ ENV NODE_ENV=production \
     VERI_DIZINI=/data
 
 WORKDIR /app
-COPY server.js ./
+COPY server.js sira.js ./
 COPY site/ ./site/
 
 # Beta kayıtları burada tutulur; Coolify'da kalıcı depolama (volume) olarak bağla
